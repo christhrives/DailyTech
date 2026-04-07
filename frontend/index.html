@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技日报 — Daily Tech Intelligence</title>
+  <meta name="description" content="每日科技新闻，AI 中文深度解读">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+
+<!-- API Key bar (hidden - key is set via server environment variable) -->
+<div class="apikey-bar hidden" id="apikey-bar">
+  <span style="opacity:.6;letter-spacing:.1em">ANTHROPIC API KEY</span>
+  <input type="password" id="apikey-input" placeholder="sk-ant-···">
+  <button id="apikey-save">确认</button>
+</div>
+
+<!-- Masthead -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span class="masthead-date" id="masthead-date">Loading…</span>
+    <div class="masthead-actions">
+      <a onclick="document.getElementById('read-panel').classList.add('visible')">读懂任意文章</a>
+      <a href="https://chat.qwen.ai" target="_blank" rel="noopener">通义千问问答</a>
+    </div>
+  </div>
+
+  <div class="masthead-center">
+    <p class="masthead-eyebrow">Daily Tech Intelligence · AI 中文剖析科技新闻</p>
+    <h1 class="masthead-title">科技日报</h1>
+    <div class="masthead-rule">
+      <span class="masthead-rule-line"></span>
+      <span class="masthead-rule-ornament">✦</span>
+      <span class="masthead-rule-line"></span>
+    </div>
+    <p class="masthead-sub">Hacker News &nbsp;&middot;&nbsp; TLDR &nbsp;&middot;&nbsp; TechCrunch &nbsp;&middot;&nbsp; Skift &nbsp;&middot;&nbsp; 旅游科技</p>
+    <p class="masthead-cache" id="masthead-cache-status"></p>
+  </div>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="hn">Hacker News</button>
+    <button class="nav-tab" data-tab="tldr">TLDR</button>
+    <button class="nav-tab" data-tab="skift">✈ Skift 旅游</button>
+    <button class="nav-tab" data-tab="tc">🟢 TechCrunch</button>
+    <button class="nav-tab" data-tab="favs">收藏</button>
+    <button class="nav-tab" id="read-btn" data-tab="read">🔍 读懂文章</button>
+  </nav>
+</header>
+
+<!-- Main layout -->
+<div class="layout">
+
+  <!-- Main column -->
+  <main>
+    <div id="tab-hn" class="tab-content active">
+      <div id="hn-container"></div>
+    </div>
+
+    <div id="tab-tldr" class="tab-content">
+      <div id="tldr-container"></div>
+    </div>
+
+    <div id="tab-skift" class="tab-content">
+      <div id="skift-container"></div>
+    </div>
+
+    <div id="tab-tc" class="tab-content">
+      <div id="tc-container"></div>
+    </div>
+
+    <div id="tab-favs" class="tab-content">
+      <div id="favs-container"></div>
+    </div>
+
+    <div id="tab-read" class="tab-content"></div>
+  </main>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Search -->
+    <div class="sidebar-block">
+      <p class="sidebar-title">搜索</p>
+      <div class="search-wrap">
+        <input class="search-input" id="search-input" placeholder="关键词…" type="search">
+      </div>
+    </div>
+
+    <!-- Favorites -->
+    <div class="sidebar-block">
+      <p class="sidebar-title">最近收藏</p>
+      <div id="sidebar-favs">
+        <p class="sidebar-empty">还没有收藏的文章。</p>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="sidebar-block">
+      <p class="sidebar-title">关于</p>
+      <p class="sidebar-empty">
+        每日抓取 Hacker News、TLDR、Skift 和 TechCrunch 热门内容，由 Claude AI 翻译并用通俗中文解读。
+        展开文章即触发 AI 解读，结果本地缓存。
+        大大降低跟踪最新科技新闻的难度。
+      </p>
+      <p class="sidebar-empty" id="cache-status" style="margin-top:.8rem;font-size:9px;line-height:1.8"></p>
+    </div>
+
+    <!-- Links -->
+    <div class="sidebar-block">
+      <p class="sidebar-title">数据来源</p>
+      <div style="display:flex;flex-direction:column;gap:.5rem">
+        <a href="https://news.ycombinator.com" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:10px;color:var(--ink-light);text-decoration:none;letter-spacing:.06em">Hacker News ↗</a>
+        <a href="https://tldr.tech" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:10px;color:var(--ink-light);text-decoration:none;letter-spacing:.06em">TLDR Newsletter ↗</a>
+        <a href="https://skift.com" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:10px;color:var(--ink-light);text-decoration:none;letter-spacing:.06em">Skift ↗</a>
+        <a href="https://techcrunch.com" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:10px;color:var(--ink-light);text-decoration:none;letter-spacing:.06em">TechCrunch ↗</a>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Deep read panel -->
+<div class="panel-overlay" id="read-panel">
+  <div class="panel">
+    <button class="panel-close" id="panel-close">关闭 ✕</button>
+    <p style="font-family:var(--font-display);font-size:22px;font-weight:700;font-style:italic;margin-bottom:1.4rem;color:var(--ink)">读懂任意文章</p>
+    <p style="font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem">粘贴文章链接</p>
+    <input class="panel-url-input" id="read-url-input" type="url" placeholder="https://…">
+    <button class="btn" id="read-submit" style="padding:8px 20px;font-size:10px">深度解析 →</button>
+    <div id="read-result"></div>
+  </div>
+</div>
+
+<script src="/static/js/app.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "How Montage Is Scaling Luxury Brands — Slowly, and With Purpose",
+    "title_zh": "蒙太奇酒店：奢侈品牌如何稳健扩张",
+    "url": "https://skift.com/2026/04/04/how-montage-is-scaling-luxury-brands-slowly-and-with-purpose/",
+    "cat": "科技",
+    "source": "skift",
+    "explain": "蒙太奇（Montage）是一家高端酒店集团，采取\"慢增长\"策略来扩大规模，同时保持其核心的服务文化和细节把控。这反映了奢侈品牌在追求增长与保护品牌价值之间的平衡难题，引起业界对可持续扩张模式的关注。",
+    "implications": "对消费者而言，这意味着蒙太奇旗下酒店能够维持一贯的高品质服务体验，而不会因盲目扩张导致服务缩水。这种模式也可能推高奢侈酒店的价格，但换来的是更稳定的服务承诺，适合高端旅游人群。",
+    "saved_at": "2026-04-06 18:24"
+  },
+  {
+    "title": "How Is Agentic AI Changing Travel Booking? What Ask Skift Says",
+    "title_zh": "智能体AI重塑旅行预订体验",
+    "url": "https://skift.com/2026/04/03/how-is-agentic-ai-changing-travel-booking-what-ask-skift-says/",
+    "cat": "科技",
+    "source": "skift",
+    "explain": "智能体AI是一种能够自主完成任务的人工智能，可以将旅行研究、规划和预订整合到一次对话中完成，无需用户在多个网站间切换。这项技术受关注因为它有望大幅简化旅行预订流程，但关键瓶颈在于用户是否愿意信任AI来处理重要的旅行决策。",
+    "implications": "普通旅客未来可能只需与AI助手对话一次，就能获得完整的行程方案和预订，省去传统搜索比对的繁琐步骤。不过这也意味着需要在便利性和对AI决策的信任度之间找到平衡，同时旅游行业的预订方式可能面临重构。",
+    "saved_at": "2026-04-06 18:24"
+  },
+  {
+    "title": "Show HN: I built a tiny LLM to demystify how language models work",
+    "title_zh": "极小语言模型：揭秘AI工作原理",
+    "url": "https://github.com/arman-bd/guppylm",
+    "cat": "科技",
+    "source": "hn",
+    "explain": "开发者构建了一个超小型语言模型，用代码清晰展示了大语言模型的内部运作机制。这个项目旨在让更多人通过实际代码理解AI是如何学习和生成文本的，降低了深度学习的理解门槛。",
+    "implications": "普通人可以通过学习这个项目更直观地理解AI不是\"黑魔法\"，而是可解释的算法；有志于AI开发的人可以获得更清晰的学习路径，快速入门机器学习领域；这有助于提高全社会对AI技术的科学认识，减少不必要的恐慌。",
+    "saved_at": "2026-04-06 18:27"
+  },
+  {
+    "title": "Qwen3.6-Plus: Towards Real World Agents",
+    "title_zh": "通向真实世界的智能体：Qwen3.6升级版",
+    "url": "https://qwen.ai/blog?id=qwen3.6&amp;utm_source=tldrai",
+    "cat": "科技",
+    "source": "tldr",
+    "explain": "Qwen3.6-Plus是阿里巴巴推出的新一代AI模型，在多模态理解（处理文字、图像等多种信息）和感知准确性上有显著提升。它被定位为为开发者生态提供稳定基础的产品，意在推进AI智能体（能自主感知和执行任务的AI系统）走向实际应用。",
+    "implications": "普通用户可能会体验到更准确的AI助手，比如更智能的图像识别、内容理解和多轮对话能力。开发者基于这个模型能构建更实用的AI应用，最终让智能助手、自动化工具等进入日常生活和工作场景。",
+    "saved_at": "2026-04-06 18:35"
+  }
+]
