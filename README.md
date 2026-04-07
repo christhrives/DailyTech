@@ -1,4 +1,4 @@
-# 科技日报 (Kejiri) — Daily Tech Intelligence
+# 科技日报 (每日中文科技资讯) — Daily Tech Intelligence
 
 #### Video Demo: <https://drive.google.com/file/d/1GJqUlKynFyLVetePOTLotugMNfsB8Csa/view?usp=sharing>
 
